@@ -1,21 +1,12 @@
 name: Full Flutter CI
 
+# VMG release builds are started explicitly to avoid duplicate PR/push runs.
 on:
   workflow_dispatch:
-  pull_request:
-    paths-ignore:
-    - "docs/**"
-    - "README.md"
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - ".github/**"
-      - "docs/**"
-      - "README.md"
-      - "res/**"
-      - "appimage/**"
-      - "flatpak/**"
+
+concurrency:
+  group: vmg-release-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   run-ci:
